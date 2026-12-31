@@ -114,14 +114,14 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1148617694466279');
+fbq('init', '1796851648058418');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt=""
-src="https://www.facebook.com/tr?id=1148617694466279&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
 /></noscript>
 <header><div class="w"><a class="logo" href="index.html">sher.lock-auto</a><a class="badge" href="#order"><span><span class="l">ЦІНА</span><s>2199 грн</s><b class="now">1099 грн</b></span><small>оплата при отриманні</small></a></div></header>
 <main>
@@ -214,7 +214,7 @@ src="https://www.facebook.com/tr?id=1148617694466279&ev=PageView&noscript=1"
 <div class="sticky"><div class="sum"><span>ВСЬОГО</span><b class="now">1099 грн</b><small>оплата при отриманні</small></div><a class="btn" href="#order">Замовити →</a></div>
 
 <script>
-var ORDER_URL='https://script.google.com/macros/s/AKfycbzhZR1ehiFzRy5QJpezsXbM6EEHJj5oiUqiD1_DH-CZLh0_M7WI0uhKvqCTS3RfjwQfuQ/exec';
+var ORDER_URL='https://script.google.com/macros/s/AKfycbwsEwS1eTehVk0FmfoxTBTRjTbrMAO6hcVRc1eMSGUvEc8rNBLnSh1iNSHIaJ6TAzhh/exec';
 (function(){
 var f=document.getElementById('f'),m=document.getElementById('msg'),b=f.querySelector('button'),
 dlv=document.getElementById('dlv'),nc=document.getElementById('nocall'),bl=document.getElementById('lb'),il=document.getElementById('li');
@@ -230,16 +230,18 @@ sync();
 f.addEventListener('submit',function(e){
 e.preventDefault();
 if(!ORDER_URL){m.textContent='Форма ще не підключена.';return}
-var d=new URLSearchParams(new FormData(f));
-d.set('product',f.dataset.product);
-d.set('price',document.querySelector('.now').textContent);
-d.set('mode',nc.checked?'Без дзвінка':'Потрібен дзвінок');
+var fd=new FormData(f);if(fd.get('website'))return;
+var el=f.elements,on=nc.checked,u=on&&el.delivery.value==='Укрпошта',g=function(n){return(el.namedItem(n).value||'').trim()};
+var data={product:f.dataset.product,price:document.querySelector('.now').textContent,page:location.href,
+fullName:[g('surname'),g('name'),g('patronymic')].filter(Boolean).join(' '),phone:g('phone'),
+city:on?g('city'):'—',point:on?(u?'Укрпошта, індекс '+g('index'):'Нова пошта, '+g('branch')):'—',
+tg:'—',comment:(on?'[Без дзвінка] ':'')+g('comment'),website:''};
 b.disabled=true;m.textContent='Надсилаємо…';
-fetch(ORDER_URL,{method:'POST',body:d}).then(function(r){return r.json()}).then(function(r){
+fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(r){
 if(!r.ok)throw 0;
 f.reset();sync();
 m.textContent=nc.checked?'Дякуємо! Замовлення прийнято.':'Дякуємо! Ми зв’яжемося з вами для підтвердження.';
-if(window.fbq)fbq('track','Lead');
+if(window.fbq)fbq('track','Lead',{content_name:data.product});
 }).catch(function(){m.textContent='Не вдалося надіслати. Спробуйте ще раз.'})
 .then(function(){b.disabled=false});
 });
