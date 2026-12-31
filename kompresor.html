@@ -196,7 +196,7 @@ src="https://www.facebook.com/tr?id=1148617694466279&ev=PageView&noscript=1"
 <label>Телефон<input name="phone" type="tel" required value="+380" autocomplete="tel" pattern="\+?[0-9 ()\-]{10,19}"></label>
 <label class="chk"><input type="checkbox" id="nocall"><span><b>Оформити замовлення без дзвінка</b><small>Самостійно вкажіть дані доставки — без дзвінка менеджера</small></span></label>
 <div id="dlv" hidden>
-<label>По батькові<input name="patronymic" maxlength="100" autocomplete="additional-name"></label>
+<label>По батькові (необов’язково)<input name="patronymic" maxlength="100" autocomplete="additional-name"></label>
 <fieldset><legend>Служба доставки</legend>
 <label class="rad"><input type="radio" name="delivery" value="Нова пошта" checked>Нова пошта</label>
 <label class="rad"><input type="radio" name="delivery" value="Укрпошта">Укрпошта</label></fieldset>
@@ -222,7 +222,7 @@ function set(l,on){l.hidden=!on;var i=l.querySelector('input');i.disabled=!on;i.
 function sync(){var on=nc.checked,u=f.elements.delivery.value==='Укрпошта';
 dlv.hidden=!on;
 dlv.querySelectorAll('input').forEach(function(i){i.disabled=!on});
-f.elements.patronymic.required=on;f.elements.city.required=on;
+f.elements.city.required=on;
 set(bl,on&&!u);set(il,on&&u)}
 nc.addEventListener('change',sync);
 f.querySelectorAll('input[name=delivery]').forEach(function(r){r.addEventListener('change',sync)});
